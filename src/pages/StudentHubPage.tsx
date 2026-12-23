@@ -3,7 +3,7 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { PageBack } from '@/components/PageBack'
 import { SubjectMenu } from '@/components/SubjectMenu'
 import { useAuth } from '@/lib/auth'
-import { formatDate } from '@/lib/hooks'
+import { formatSessionWhen, splitTimeNote } from '@/lib/hooks'
 import { formatSlotTopics, SLOT_TOPICS_EMBED } from '@/lib/sessionTopics'
 import { usePageView } from '@/lib/stats'
 import { useSubject } from '@/lib/subject'
@@ -13,7 +13,13 @@ import {
   subjectLooksEmpty,
   type SubjectLiveStats,
 } from '@/lib/subjectStats'
-import { getSubject } from '@/lib/subjects'
+import {
+  areaForSubject,
+  getArea,
+  getSubject,
+  SUBJECT_AREAS,
+  type SubjectArea,
+} from '@/lib/subjects'
 import { isSupabaseConfigured, supabase } from '@/lib/supabase'
 import type { Booking } from '@/lib/types'
 
@@ -30,13 +36,50 @@ export function StudentHubPage() {
         </div>
         <h1 className="page-title">Student hub</h1>
         <p className="lead" style={{ margin: 0, maxWidth: '42rem' }}>
-          Choose a subject to browse free resources and enroll in live sessions with a mentor. Every
-          subject has the same tools — counts below show what is ready today.
+          Choose Math or Science, then pick a course to browse free resources and enroll in live
+          sessions with a mentor.
         </p>
       </div>
 
       <div className="card-grid-spacer">
-        <SubjectMenu getHref={(slug) => `/students/${slug}`} />
+        <div className="card-grid cols-2 area-grid">
+          {SUBJECT_AREAS.map((area) => (
+            <Link
+              key={area.slug}
+              to={`/students/${area.slug}`}
+              className="card card-accent card-student subject-card-btn area-card"
+            >
+              <h2>{area.name}</h2>
+              <p>{area.description}</p>
+              <span className="btn btn-primary">Browse {area.name} courses</span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function SubjectAreaPage({ area }: { area: SubjectArea }) {
+  usePageView(`/students/${area.slug}`)
+
+  return (
+    <section className="section">
+      <PageBack to="/students" label="Back to student hub" />
+
+      <div className="page-banner page-banner-student">
+        <div className="badge-row">
+          <span className="badge badge-green">Open to everyone</span>
+        </div>
+        <h1 className="page-title">{area.name}</h1>
+        <p className="lead" style={{ margin: 0, maxWidth: '42rem' }}>
+          {area.description} Every course has the same tools, and new sessions and materials appear
+          as mentors publish them.
+        </p>
+      </div>
+
+      <div className="card-grid-spacer">
+        <SubjectMenu slugs={area.subjectSlugs} getHref={(slug) => `/students/${slug}`} />
       </div>
     </section>
   )
@@ -64,7 +107,14 @@ function FeatureMeta({
   )
 }
 
+/** /students/:subjectSlug is either an area (math, science) or a course. */
 export function StudentSubjectPage() {
+  const { subjectSlug } = useParams<{ subjectSlug: string }>()
+  const area = getArea(subjectSlug)
+  return area ? <SubjectAreaPage key={area.slug} area={area} /> : <CoursePage />
+}
+
+function CoursePage() {
   const { subjectSlug } = useParams<{ subjectSlug: string }>()
   const subject = getSubject(subjectSlug)
   const { setSubjectSlug } = useSubject()
@@ -127,6 +177,7 @@ export function StudentSubjectPage() {
     live ?? { upcoming: 0, past: 0, courses: 0, openQuestions: 0 },
   )
   const comingSoon = subjectLooksEmpty(stats)
+  const area = areaForSubject(subject.slug)
 
   const today = new Date().toISOString().slice(0, 10)
   const activeBookings = bookings.filter((b) => b.availability_slots?.status !== 'cancelled')
@@ -156,7 +207,10 @@ export function StudentSubjectPage() {
 
   return (
     <section className="section">
-      <PageBack to="/students" label="Back to student hub" />
+      <PageBack
+        to={area ? `/students/${area.slug}` : '/students'}
+        label={`Back to ${area?.name ?? 'student hub'}`}
+      />
 
       <div className="subject-hub-head">
         <div className="subject-hub-head-top">
@@ -170,7 +224,7 @@ export function StudentSubjectPage() {
         <p className="subject-hub-desc">
           {subject.description}
           {comingSoon
-            ? ' Content is still growing — counts below show what is ready now.'
+            ? ' Sessions and materials will appear here.'
             : null}
         </p>
       </div>
@@ -289,8 +343,12 @@ export function StudentSubjectPage() {
                   const slot = b.availability_slots
                   return (
                     <li key={b.id}>
-                      <strong>{slot ? formatDate(slot.session_date) : '—'}</strong>
-                      {slot?.time_note ? ` · ${slot.time_note}` : ''}
+                      <strong>
+                        {slot ? formatSessionWhen(slot.session_date, slot.time_note) : '—'}
+                      </strong>
+                      {splitTimeNote(slot?.time_note).label
+                        ? ` · ${splitTimeNote(slot?.time_note).label}`
+                        : ''}
                       {' — '}
                       {formatSlotTopics(slot, 'Session')}
                       {' · '}
@@ -312,12 +370,9 @@ export function StudentSubjectPage() {
               <p className="stat-label">Remaining</p>
             </article>
             <article className="stat-card stat-blue">
-              <p className="stat-value">
+              <p className={`stat-value${nextSession ? ' stat-value-when' : ''}`}>
                 {nextSession
-                  ? new Date(`${nextSession.session_date}T12:00:00`).toLocaleDateString(undefined, {
-                      month: 'short',
-                      day: 'numeric',
-                    })
+                  ? formatSessionWhen(nextSession.session_date, nextSession.time_note)
                   : '—'}
               </p>
               <p className="stat-label">Next class</p>
@@ -332,7 +387,9 @@ export function StudentSubjectPage() {
                   const slot = b.availability_slots
                   return (
                     <li key={b.id}>
-                      {slot ? formatDate(slot.session_date) : '—'}
+                      <strong>
+                        {slot ? formatSessionWhen(slot.session_date, slot.time_note) : '—'}
+                      </strong>
                       {' — '}
                       {formatSlotTopics(slot, 'Session')}
                     </li>

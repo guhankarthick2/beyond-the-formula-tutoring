@@ -5,7 +5,7 @@ import { PageBack } from '@/components/PageBack'
 import { RecordingsCarousel, recordingItemsFromSlots } from '@/components/RecordingsCarousel'
 import { StatusPill } from '@/components/StatusPill'
 import { useAuth } from '@/lib/auth'
-import { formatDate } from '@/lib/hooks'
+import { formatDate, formatSessionWhen, splitTimeNote } from '@/lib/hooks'
 import { useMessageInbox } from '@/lib/messageInbox'
 import { recordingOpenHref } from '@/lib/sessionLinks'
 import { formatSlotTopics, SLOT_TOPICS_EMBED } from '@/lib/sessionTopics'
@@ -34,13 +34,14 @@ function slotLine(
   opts?: { mentorLabel?: string; past?: boolean },
 ) {
   if (!slot) return null
+  const { label } = splitTimeNote(slot.time_note)
   const past = opts?.past ?? slot.session_date < todayIso()
   const recording = slot.recording_url?.trim()
   const join = slot.meeting_url?.trim()
   return (
     <>
-      <strong>{formatDate(slot.session_date)}</strong>
-      {slot.time_note ? ` · ${slot.time_note}` : ''}
+      <strong>{formatSessionWhen(slot.session_date, slot.time_note)}</strong>
+      {label ? ` · ${label}` : ''}
       {' — '}
       {formatSlotTopics(slot, 'Session')}
       {opts?.mentorLabel ? ` · ${opts.mentorLabel}` : ''}
@@ -290,7 +291,7 @@ export function StudentMySessionsPage() {
 
   return (
     <section className="section">
-      <PageBack to="/" label="Back to home" />
+      <PageBack to="/students" label="Back to student hub" />
 
       <div className="page-banner page-banner-student">
         <div className="badge-row">
@@ -548,9 +549,11 @@ export function StudentMySessionsPage() {
                   <article key={hw.id} className="card">
                     <h3 style={{ margin: '0 0 0.35rem' }}>{hw.title}</h3>
                     <p className="muted" style={{ margin: '0 0 0.5rem', fontSize: '0.9rem' }}>
-                      {hw.availability_slots?.session_date
-                        ? formatDate(hw.availability_slots.session_date)
-                        : 'Session'}
+                      {hw.availability_slots?.session_date ? (
+                        <strong>{formatSessionWhen(hw.availability_slots.session_date)}</strong>
+                      ) : (
+                        'Session'
+                      )}
                       {hw.due_date ? ` · Due ${formatDate(hw.due_date)}` : ''}
                     </p>
                     <p style={{ margin: '0 0 0.75rem', whiteSpace: 'pre-wrap' }}>{hw.body}</p>
@@ -632,7 +635,7 @@ export function StudentMySessionsPage() {
                   <div key={r.id} className="card" style={{ boxShadow: 'none' }}>
                     <p style={{ margin: 0 }}>
                       <strong>
-                        {formatDate(r.preferred_date)} — {r.topics?.name}
+                        {formatSessionWhen(r.preferred_date)} — {r.topics?.name}
                       </strong>{' '}
                       <StatusPill status={r.status} />
                     </p>
@@ -640,8 +643,17 @@ export function StudentMySessionsPage() {
                       <>
                         <p className="muted">
                           Tutor {r.tutor?.display_name} proposed{' '}
-                          {r.proposed_date ? formatDate(r.proposed_date) : 'a time'}
-                          {r.proposed_time_note ? ` (${r.proposed_time_note})` : ''}.
+                          {r.proposed_date ? (
+                            <strong>
+                              {formatSessionWhen(r.proposed_date, r.proposed_time_note)}
+                            </strong>
+                          ) : (
+                            'a time'
+                          )}
+                          {splitTimeNote(r.proposed_time_note).label
+                            ? ` (${splitTimeNote(r.proposed_time_note).label})`
+                            : ''}
+                          .
                         </p>
                         <div className="split-actions">
                           <button

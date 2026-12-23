@@ -3,7 +3,7 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { PageBack } from '@/components/PageBack'
 import { SessionVideoPlayer } from '@/components/SessionVideoPlayer'
 import { useAuth } from '@/lib/auth'
-import { formatDate } from '@/lib/hooks'
+import { formatSessionWhen, splitTimeNote } from '@/lib/hooks'
 import { formatSlotTopics, SLOT_TOPICS_EMBED, slotTopicNames } from '@/lib/sessionTopics'
 import { usePageView } from '@/lib/stats'
 import { getSubject } from '@/lib/subjects'
@@ -153,15 +153,18 @@ export function PastSessionsPage() {
               <tbody>
                 {slots.map((s) => {
                   const topicNames = slotTopicNames(s)
-                  const label = s.time_note || formatSlotTopics(s, 'Session')
+                  const note = splitTimeNote(s.time_note).label
+                  const label = note || formatSlotTopics(s, 'Session')
                   const mentor = s.profiles?.display_name ?? 'Mentor'
                   const hasRecording = Boolean(s.recording_url?.trim())
                   return (
                     <tr key={s.id}>
-                      <td>{formatDate(s.session_date)}</td>
+                      <td>
+                        <strong>{formatSessionWhen(s.session_date, s.time_note)}</strong>
+                      </td>
                       <td>
                         <strong>{label}</strong>
-                        {topicNames.length > 0 && s.time_note ? (
+                        {topicNames.length > 0 && note ? (
                           <span className="muted" style={{ display: 'block', fontSize: '0.85rem' }}>
                             {topicNames.join(', ')}
                           </span>
@@ -173,7 +176,7 @@ export function PastSessionsPage() {
                           hasRecording ? (
                             <SessionVideoPlayer
                               url={s.recording_url}
-                              title={`${formatDate(s.session_date)} · ${label}`}
+                              title={`${formatSessionWhen(s.session_date, s.time_note)} · ${label}`}
                             />
                           ) : (
                             <span className="muted">Enrolled · artifacts coming soon</span>

@@ -201,7 +201,65 @@ export const SUBJECTS: Subject[] = [
     recordings: [],
     resources: [],
   },
+  {
+    slug: 'physics',
+    name: 'Physics',
+    shortName: 'Physics',
+    description:
+      'Physics help: live sessions, courses, past recordings, materials, and open questions as mentors publish them.',
+    recordings: [],
+    resources: [],
+  },
+  {
+    slug: 'chemistry',
+    name: 'Chemistry',
+    shortName: 'Chemistry',
+    description:
+      'Chemistry foundations: live sessions, courses, past recordings, materials, and open questions as mentors publish them.',
+    recordings: [],
+    resources: [],
+  },
+  {
+    slug: 'biology',
+    name: 'Biology',
+    shortName: 'Biology',
+    description:
+      'Biology support: live sessions, courses, past recordings, materials, and open questions as mentors publish them.',
+    recordings: [],
+    resources: [],
+  },
 ]
+
+/** A student hub area: a list of courses, not a course itself. */
+export interface SubjectArea {
+  slug: string
+  name: string
+  description: string
+  subjectSlugs: string[]
+}
+
+export const SUBJECT_AREAS: SubjectArea[] = [
+  {
+    slug: 'math',
+    name: 'Math',
+    description: 'Free help in Precalculus, SAT Math, Algebra, and Calculus.',
+    subjectSlugs: ['precal', 'sat', 'algebra', 'calculus'],
+  },
+  {
+    slug: 'science',
+    name: 'Science',
+    description: 'Free help in Physics, Chemistry, and Biology.',
+    subjectSlugs: ['physics', 'chemistry', 'biology'],
+  },
+]
+
+export function getArea(slug: string | undefined | null): SubjectArea | undefined {
+  return SUBJECT_AREAS.find((a) => a.slug === slug)
+}
+
+export function areaForSubject(subjectSlug: string): SubjectArea | undefined {
+  return SUBJECT_AREAS.find((a) => a.subjectSlugs.includes(subjectSlug))
+}
 
 /** Slugs allowed on stuck_questions / courses / availability_slots.subject_slug */
 export const QUESTION_SUBJECT_SLUGS = SUBJECTS.map((s) => s.slug) as string[]

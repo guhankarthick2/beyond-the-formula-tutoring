@@ -4,7 +4,7 @@ import { PageBack } from '@/components/PageBack'
 import { SubjectSelect } from '@/components/SubjectSelect'
 import { useAuth } from '@/lib/auth'
 import { StatusPill } from '@/components/StatusPill'
-import { formatDate, useTopics } from '@/lib/hooks'
+import { formatSessionWhen, splitTimeNote, useTopics } from '@/lib/hooks'
 import { formatSlotTopics, slotHasTopic, SLOT_TOPICS_EMBED } from '@/lib/sessionTopics'
 import { usePageView } from '@/lib/stats'
 import { useSubject } from '@/lib/subject'
@@ -96,7 +96,7 @@ function SessionsContent({ subject }: { subject?: ReturnType<typeof getSubject> 
 
   return (
     <section className="section">
-      <PageBack to="/" label="Back to home" />
+      <PageBack to={hubPath} label={`Back to ${subject?.shortName ?? 'student hub'}`} />
 
       <div className="page-banner page-banner-student">
         <div className="badge-row">
@@ -173,7 +173,7 @@ function SessionsContent({ subject }: { subject?: ReturnType<typeof getSubject> 
                 <th>Date</th>
                 <th>Topic</th>
                 <th>Mentor</th>
-                <th>Time note</th>
+                <th>Note</th>
                 <th />
               </tr>
             </thead>
@@ -181,14 +181,14 @@ function SessionsContent({ subject }: { subject?: ReturnType<typeof getSubject> 
               {visibleSlots.map((slot) => (
                 <tr key={slot.id}>
                   <td>
-                    {formatDate(slot.session_date)}
+                    <strong>{formatSessionWhen(slot.session_date, slot.time_note)}</strong>
                     <div>
                       <StatusPill status={slot.status} sessionDate={slot.session_date} />
                     </div>
                   </td>
                   <td>{formatSlotTopics(slot)}</td>
                   <td>{slot.profiles?.display_name ?? 'Mentor'}</td>
-                  <td>{slot.time_note || '—'}</td>
+                  <td>{splitTimeNote(slot.time_note).label || '—'}</td>
                   <td>
                     {user ? (
                       <button

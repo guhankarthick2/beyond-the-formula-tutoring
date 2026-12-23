@@ -70,7 +70,7 @@ const OFFERS = [
     to: '/students',
     title: 'Courses & bootcamps',
     body: 'Multi-session programs with enroll-once access to linked sessions and recordings when mentors publish them.',
-    cta: 'Browse subjects',
+    cta: 'Browse Math and Science',
     glyph: '∫',
   },
   {
@@ -78,14 +78,14 @@ const OFFERS = [
     to: '/students',
     title: 'Live & past sessions',
     body: 'Upcoming one-on-one or group help, plus completed sessions you can enroll in to unlock recordings and homework.',
-    cta: 'Choose a subject',
+    cta: 'Choose a course',
     glyph: 'Δ',
   },
   {
     tour: 'offer-questions',
     to: '/students',
     title: 'Open questions',
-    body: 'Ask by subject when you are stuck. Mentors reply in the thread — text only, no photo uploads.',
+    body: 'Ask in your course when you are stuck. Mentors reply in the thread — text only, no photo uploads.',
     cta: 'Go to Students',
     glyph: '?',
   },
@@ -241,11 +241,11 @@ export function HomePage() {
             </h1>
             <p className="hero-tagline">Math is beyond the formula.</p>
             <p>
-              <strong>Beyond The Formula</strong> is a free nonprofit tutoring app for math and STEM.
-              Our purpose is to help students build real understanding through courses and bootcamps,
-              live help with volunteer mentors, past-session recordings, open questions, and free
-              practice resources — not just memorizing formulas. Anyone can browse the student hub
-              without signing in. Sign in to enroll and unlock recordings.
+              <strong>Beyond The Formula</strong> provides free math and STEM tutoring, with a focus
+              on students who cannot afford paid help, and redistributes donated textbooks to
+              underfunded schools and community organizations. Pick Math or Science in the student
+              hub, then a course. Anyone can browse without signing in. Sign in to enroll and unlock
+              recordings.
             </p>
             <div className="btn-group">
               <Link className="btn btn-primary btn-lg" to="/students">
@@ -385,8 +385,8 @@ export function HomePage() {
           <article className="card card-accent card-student">
             <h3>I am a student</h3>
             <p>
-              Choose a subject for courses and bootcamps, live or past sessions, open questions, and
-              free practice resources. Sign in when you are ready to enroll and unlock recordings.
+              Choose Math or Science, then a course for bootcamps, live or past sessions, open
+              questions, and free practice resources. Sign in when you are ready to enroll and unlock recordings.
             </p>
             <Link className="btn btn-primary" to="/students">
               Open Students
@@ -425,8 +425,8 @@ export function HomePage() {
           <h2 id="offer-heading">What you can do</h2>
         </div>
         <p className="lead">
-          Everything starts in the student hub. Pick a subject, then open courses, the schedule, past
-          sessions, questions, or resources from there.
+          Everything starts in the student hub. Pick Math or Science, then a course, and open its
+          bootcamps, schedule, past sessions, questions, or resources from there.
         </p>
         <AnimatedContent className="card-grid cols-2 offer-grid" stagger={0.1} distance={36}>
           {OFFERS.map((o) => (
@@ -458,8 +458,8 @@ export function HomePage() {
           <div className="callout callout-brand cta-band">
             <h2>Ready to learn beyond the formula?</h2>
             <p className="muted">
-              Start at the student hub to pick a subject — you will see courses, schedules, and past
-              sessions that actually have content. Sign in when you want to enroll.
+              Start at the student hub: pick Math or Science, then a course to see its schedule, past
+              sessions, and materials. Sign in when you want to enroll.
             </p>
             <div className="btn-group">
               <Link className="btn btn-primary" to="/students">

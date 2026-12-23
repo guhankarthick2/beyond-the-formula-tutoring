@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SessionVideoPlayer } from '@/components/SessionVideoPlayer'
-import { formatDate } from '@/lib/hooks'
+import { formatSessionWhen, splitTimeNote } from '@/lib/hooks'
 import {
   recordingOpenHref,
   youtubeEmbedSrc,
@@ -31,7 +31,11 @@ export function recordingItemsFromSlots(
       id: slot.id,
       url,
       date: slot.session_date,
-      title: [formatDate(slot.session_date), slot.time_note || formatSlotTopics(slot, 'Session'), mentor]
+      title: [
+        formatSessionWhen(slot.session_date, slot.time_note),
+        splitTimeNote(slot.time_note).label || formatSlotTopics(slot, 'Session'),
+        mentor,
+      ]
         .filter(Boolean)
         .join(' · '),
     })
