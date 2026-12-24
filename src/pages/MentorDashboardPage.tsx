@@ -7,7 +7,7 @@ import { formatDate, useTopics } from '@/lib/hooks'
 import { questionPath, useOpenQuestionsInbox } from '@/lib/openQuestionsInbox'
 import { coursePath } from '@/lib/courses'
 import { usePageView } from '@/lib/stats'
-import { SUBJECTS, catalogRecordings } from '@/lib/subjects'
+import { SAVABLE_SUBJECTS, catalogRecordings } from '@/lib/subjects'
 import { recordingUrlsConflict } from '@/lib/sessionLinks'
 import { slotDisplayStatus } from '@/lib/slotStatus'
 import { formatSlotTopics, replaceSlotTopics, SLOT_TOPICS_EMBED } from '@/lib/sessionTopics'
@@ -804,7 +804,7 @@ export function MentorDashboardPage() {
               value={sessionSubject}
               onChange={(e) => setSessionSubject(e.target.value)}
             >
-              {SUBJECTS.map((s) => (
+              {SAVABLE_SUBJECTS.map((s) => (
                 <option key={s.slug} value={s.slug}>
                   {s.name}
                 </option>

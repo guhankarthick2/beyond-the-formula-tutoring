@@ -7,7 +7,7 @@ import { StatusPill } from '@/components/StatusPill'
 import { useAuth } from '@/lib/auth'
 import { CONTACT_EMAIL, CONTACT_MAILTO } from '@/lib/contact'
 import { coursePath } from '@/lib/courses'
-import { formatDate } from '@/lib/hooks'
+import { formatSessionWhen, splitTimeNote } from '@/lib/hooks'
 import { mentorBioExcerpt, mentorProfilePath, mentorSubjectTags, parseMentorNotes } from '@/lib/mentors'
 import { formatSlotTopics, SLOT_TOPICS_EMBED } from '@/lib/sessionTopics'
 import { usePageView } from '@/lib/stats'
@@ -373,8 +373,8 @@ export function MentorProfilePage() {
             <ul className="schedule-list">
               {underCourse.map((s) => (
                 <li key={s.id}>
-                  {formatDate(s.session_date)}
-                  {s.time_note ? ` · ${s.time_note}` : ''} — {formatSlotTopics(s, 'Session')}
+                  <strong>{formatSessionWhen(s.session_date, s.time_note)}</strong>
+                  {splitTimeNote(s.time_note).label ? ` · ${splitTimeNote(s.time_note).label}` : ''} — {formatSlotTopics(s, 'Session')}
                   {s.courses ? (
                     <>
                       {' · '}
@@ -395,8 +395,8 @@ export function MentorProfilePage() {
             <ul className="schedule-list">
               {standalone.map((s) => (
                 <li key={s.id}>
-                  {formatDate(s.session_date)}
-                  {s.time_note ? ` · ${s.time_note}` : ''} — {formatSlotTopics(s, 'Session')}{' '}
+                  <strong>{formatSessionWhen(s.session_date, s.time_note)}</strong>
+                  {splitTimeNote(s.time_note).label ? ` · ${splitTimeNote(s.time_note).label}` : ''} — {formatSlotTopics(s, 'Session')}{' '}
                   <StatusPill status={s.status} sessionDate={s.session_date} />
                 </li>
               ))}

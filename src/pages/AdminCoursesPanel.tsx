@@ -5,7 +5,7 @@ import { RecordingsCarousel, recordingItemsFromSlots } from '@/components/Record
 import { courseFlyerUrl, coursePath, slugifyCourseTitle } from '@/lib/courses'
 import { formatDate, useTopics } from '@/lib/hooks'
 import { formatSlotTopics, replaceSlotTopics, SLOT_TOPICS_EMBED } from '@/lib/sessionTopics'
-import { SUBJECTS } from '@/lib/subjects'
+import { SAVABLE_SUBJECTS } from '@/lib/subjects'
 import { supabase } from '@/lib/supabase'
 import type { AvailabilitySlot, Course, CourseStatus, Profile } from '@/lib/types'
 
@@ -456,7 +456,7 @@ export function AdminCoursesPanel({ tutors, flash, setError }: Props) {
             value={form.subject_slug}
             onChange={(e) => setForm((f) => ({ ...f, subject_slug: e.target.value }))}
           >
-            {SUBJECTS.map((s) => (
+            {SAVABLE_SUBJECTS.map((s) => (
               <option key={s.slug} value={s.slug}>
                 {s.name}
               </option>

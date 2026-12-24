@@ -436,6 +436,34 @@ body {
   justify-self: start;
 }
 
+.programs-grid {
+  margin-bottom: 1.25rem;
+}
+
+.programs-grid > .card {
+  grid-template-rows: auto auto 1fr auto;
+}
+
+.area-grid {
+  grid-auto-rows: 1fr;
+}
+
+a.area-card {
+  grid-template-rows: auto 1fr auto;
+  color: inherit;
+  text-decoration: none;
+}
+
+.area-card h2 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.stat-value.stat-value-when {
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
 .subject-glyph {
   display: grid;
   place-items: center;

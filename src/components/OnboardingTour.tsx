@@ -48,9 +48,8 @@ const STEPS: TourStep[] = [
     body: (
       <p>
         All learning materials live under <strong>Students</strong> (inside the menu on phones). Open
-        it, pick a subject (like
-        Precalculus or SAT), and you will see that subject&rsquo;s courses, schedule, past sessions,
-        questions, and free resources.
+        it, pick Math or Science, then a course (like Precalculus or Physics), and you will see its
+        schedule, past sessions, questions, and free resources.
       </p>
     ),
   },
@@ -82,7 +81,7 @@ const STEPS: TourStep[] = [
     title: 'Open questions',
     body: (
       <p>
-        Stuck on a problem? Post it under your subject and a mentor answers right in the thread.
+        Stuck on a problem? Post it in your course and a mentor answers right in the thread.
       </p>
     ),
   },

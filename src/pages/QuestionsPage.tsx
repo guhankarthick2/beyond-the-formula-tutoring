@@ -5,7 +5,7 @@ import { StatusPill } from '@/components/StatusPill'
 import { useAuth } from '@/lib/auth'
 import { formatDate, useTopics } from '@/lib/hooks'
 import { questionPath, useOpenQuestionsInbox } from '@/lib/openQuestionsInbox'
-import { getSubject } from '@/lib/subjects'
+import { canSaveForSubject, getSubject } from '@/lib/subjects'
 import { isSupabaseConfigured, supabase } from '@/lib/supabase'
 import { usePageView } from '@/lib/stats'
 import type { StuckAnswer, StuckQuestion } from '@/lib/types'
@@ -133,7 +133,7 @@ export function QuestionsListPage() {
 
   async function ask(e: React.FormEvent) {
     e.preventDefault()
-    if (!user || !subject) return
+    if (!user || !subject || !canSaveForSubject(subject.slug)) return
     setError(null)
     const { error: err } = await supabase.from('stuck_questions').insert({
       author_id: user.id,
@@ -189,7 +189,11 @@ export function QuestionsListPage() {
 
       <div className="card stack" style={{ marginTop: showTopics ? 0 : '0.65rem', marginBottom: '1rem' }}>
         <h2 style={{ margin: 0 }}>Ask a question</h2>
-        {!user ? (
+        {!canSaveForSubject(subject.slug) ? (
+          <p className="muted" style={{ margin: 0 }}>
+            Coming soon. {subject.shortName} questions are not open yet.
+          </p>
+        ) : !user ? (
           <p className="muted" style={{ margin: 0 }}>
             <Link to={`/auth?next=${encodeURIComponent(listPath)}`}>Sign in</Link> to ask.
           </p>
@@ -242,7 +246,11 @@ export function QuestionsListPage() {
       {loading ? (
         <p className="muted">Loading…</p>
       ) : questions.length === 0 ? (
-        <div className="empty">No questions yet. Be the first to ask.</div>
+        <div className="empty">
+          {canSaveForSubject(subject.slug)
+            ? 'No questions yet. Be the first to ask.'
+            : 'Questions will appear here when this course opens.'}
+        </div>
       ) : (
         <div className="stack">
           {questions.map((q) => (

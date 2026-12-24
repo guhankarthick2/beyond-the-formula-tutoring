@@ -10,7 +10,7 @@ import {
   type SubjectLiveStats,
 } from '@/lib/subjectStats'
 
-const SUBJECT_GLYPHS: Record<string, string> = { precal: 'ƒ(x)', sat: '✓', algebra: 'x²', calculus: '∫' }
+const SUBJECT_GLYPHS: Record<string, string> = { precal: 'ƒ(x)', sat: '✓', algebra: 'x²', calculus: '∫', physics: 'F=ma', chemistry: 'H₂O', biology: 'DNA' }
 
 export function SubjectMenu({
   getHref,
@@ -21,12 +21,15 @@ export function SubjectMenu({
   getHref: (slug: string) => string
   activeSlug?: string
   optionsId?: string
+  /** Show only these courses, in this order. Omit for every course. */
   slugs?: string[]
 }) {
   const navigate = useNavigate()
   const location = useLocation()
-  const { subjects } = useSubject()
-  const list = slugs?.length ? subjects.filter((s) => slugs.includes(s.slug)) : subjects
+  const { subjects: allSubjects } = useSubject()
+  const subjects = slugs
+    ? slugs.flatMap((slug) => allSubjects.filter((s) => s.slug === slug))
+    : allSubjects
   const [live, setLive] = useState<Record<string, SubjectLiveStats> | null>(null)
 
   useEffect(() => {
@@ -50,7 +53,7 @@ export function SubjectMenu({
 
   return (
     <div className="card-grid cols-2">
-      {list.map((s) => {
+      {subjects.map((s) => {
         const selected = activeSlug === s.slug
         const stats = hubStatsFor(
           s,
@@ -70,11 +73,11 @@ export function SubjectMenu({
             <span className="subject-glyph" aria-hidden>
               {SUBJECT_GLYPHS[s.slug] ?? 'π'}
             </span>
-            <h3>{s.shortName}</h3>
+            <h3>{s.name}</h3>
             <p>{s.description}</p>
             <p className="muted" style={{ margin: 0, fontSize: '0.9rem' }}>
               {comingSoon ? (
-                <>Coming soon — explore anyway</>
+                <>Sessions and materials will appear here</>
               ) : (
                 <>
                   {stats.courses > 0

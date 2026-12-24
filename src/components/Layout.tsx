@@ -64,7 +64,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             />
             <span className="brand-text">
               <p className="brand-name">Beyond The Formula</p>
-              <p className="brand-tag">Math is beyond the formula · free nonprofit tutoring</p>
+              <p className="brand-tag">Math is beyond the formula · free tutoring &amp; textbooks</p>
             </span>
           </Link>
           <button
@@ -246,7 +246,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </nav>
         </div>
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} Beyond The Formula — free nonprofit math &amp; STEM tutoring</p>
+          <p>© {new Date().getFullYear()} Beyond The Formula — free math &amp; STEM tutoring and textbook redistribution</p>
           <p>Display names only. No personal contact details on public pages.</p>
         </div>
       </footer>

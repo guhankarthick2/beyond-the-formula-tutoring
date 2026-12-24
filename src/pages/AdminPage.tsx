@@ -5,7 +5,7 @@ import { StatusPill } from '@/components/StatusPill'
 import { useAuth } from '@/lib/auth'
 import { useAdminReportsInbox } from '@/lib/adminReportsInbox'
 import { formatDate, useTopics } from '@/lib/hooks'
-import { catalogRecordings, SUBJECTS } from '@/lib/subjects'
+import { catalogRecordings, SAVABLE_SUBJECTS } from '@/lib/subjects'
 import { meetingUrlsConflict } from '@/lib/sessionLinks'
 import { MENTOR_NOTES_FIELD_MAX, serializeMentorNotes } from '@/lib/mentors'
 import { formatSlotTopics, replaceSlotTopics, SLOT_TOPICS_EMBED } from '@/lib/sessionTopics'
@@ -1208,7 +1208,7 @@ export function AdminPage() {
                   value={attrSubject}
                   onChange={(e) => setAttrSubject(e.target.value)}
                 >
-                  {SUBJECTS.map((s) => (
+                  {SAVABLE_SUBJECTS.map((s) => (
                     <option key={s.slug} value={s.slug}>
                       {s.name}
                     </option>

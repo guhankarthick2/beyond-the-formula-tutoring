@@ -14,56 +14,59 @@ export function ProgramsPage() {
   usePageView('/programs')
 
   return (
-    <section className="section" style={{ maxWidth: '42rem' }}>
+    <section className="section">
       <PageBack to="/" label="Back to home" />
 
       <h1 className="page-title">Programs</h1>
       <p className="lead">
-        Free math tutoring for students who need it most—and a pathway to put unused textbooks into
-        classrooms that need them.
+        Beyond The Formula provides free math and STEM tutoring, with a focus on students who cannot
+        afford paid help, and redistributes donated textbooks to underfunded schools and community
+        organizations.
       </p>
 
-      <article className="card" style={{ marginBottom: '1.25rem' }}>
-        <h2 style={{ marginTop: 0 }}>Need-based tutoring</h2>
-        <p>
-          Everyone is welcome on our student hub. We prioritize students referred by counselors,
-          libraries, and community partners, and families who cannot afford paid tutoring.
-        </p>
-        <ul>
-          <li>100% free volunteer mentors</li>
-          <li>Privacy-light eligibility (referral or self-attest—no tax documents)</li>
-          <li>Online sessions; public-library meetups when arranged</li>
-        </ul>
-        <div className="btn-group">
-          <a className="btn btn-primary" href={REFERRAL_CTA_HREF} rel="noopener noreferrer">
-            {REFERRAL_FORM_URL ? 'Request priority tutoring' : 'Email a tutoring referral'}
-          </a>
-          <Link className="btn btn-secondary" to="/students">
-            Browse student hub
-          </Link>
-        </div>
-      </article>
+      <div className="card-grid cols-2 programs-grid">
+        <article className="card card-accent card-student">
+          <h2 style={{ marginTop: 0 }}>Need-based tutoring</h2>
+          <p>
+            Everyone is welcome on our student hub. We prioritize students referred by counselors,
+            libraries, and community partners, and families who cannot afford paid tutoring.
+          </p>
+          <ul>
+            <li>100% free volunteer mentors</li>
+            <li>Privacy-light eligibility (referral or self-attest—no tax documents)</li>
+            <li>Online sessions; public-library meetups when arranged</li>
+          </ul>
+          <div className="btn-group">
+            <a className="btn btn-primary" href={REFERRAL_CTA_HREF} rel="noopener noreferrer">
+              {REFERRAL_FORM_URL ? 'Request priority tutoring' : 'Email a tutoring referral'}
+            </a>
+            <Link className="btn btn-secondary" to="/students">
+              Browse student hub
+            </Link>
+          </div>
+        </article>
 
-      <article className="card" style={{ marginBottom: '1.25rem' }}>
-        <h2 style={{ marginTop: 0 }}>Textbook redistribution</h2>
-        <p>
-          We collect lightly used textbooks from schools and donors, inventory them, and donate them
-          to underfunded schools and community partners—starting in Plano / North Texas.
-        </p>
-        <ul>
-          <li>Math &amp; STEM first; other subjects welcome</li>
-          <li>Usable condition only (no mold or missing chapters)</li>
-          <li>Every book tracked from donor to destination</li>
-        </ul>
-        <div className="btn-group">
-          <a className="btn btn-primary" href={TEXTBOOK_DONATION_CTA_HREF} rel="noopener noreferrer">
-            {TEXTBOOK_DONATION_FORM_URL ? 'Donate textbooks' : 'Email textbook donation interest'}
-          </a>
-          <a className="btn btn-ghost" href={CONTACT_MAILTO}>
-            Partner with us
-          </a>
-        </div>
-      </article>
+        <article className="card card-accent card-student">
+          <h2 style={{ marginTop: 0 }}>Textbook redistribution</h2>
+          <p>
+            We collect lightly used textbooks from schools and donors, inventory them, and donate them
+            to underfunded schools and community partners—starting in Plano / North Texas.
+          </p>
+          <ul>
+            <li>Math &amp; STEM first; other subjects welcome</li>
+            <li>Usable condition only (no mold or missing chapters)</li>
+            <li>Every book tracked from donor to destination</li>
+          </ul>
+          <div className="btn-group">
+            <a className="btn btn-primary" href={TEXTBOOK_DONATION_CTA_HREF} rel="noopener noreferrer">
+              {TEXTBOOK_DONATION_FORM_URL ? 'Donate textbooks' : 'Email textbook donation interest'}
+            </a>
+            <a className="btn btn-ghost" href={CONTACT_MAILTO}>
+              Partner with us
+            </a>
+          </div>
+        </article>
+      </div>
 
       <aside className="alert">
         <strong>Nonprofit status.</strong> Beyond The Formula is organizing as a Texas nonprofit and
